@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Face Attendance</title>
+    <style>
+        body{
+            background:#111;
+            color:white;
+            text-align:center;
+            font-family:Arial, sans-serif;
+        }
+
+        h1{
+            margin-top:20px;
+        }
+
+        img{
+            border:8px solid #000;
+            margin-top:20px;
+            border-radius:12px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.6);
+        }
+
+        /* COMMON BUTTON STYLE */
+        button{
+            padding:14px 28px;
+            margin:15px;
+            font-size:16px;
+            font-weight:bold;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            transition:all 0.3s ease;
+        }
+
+        /* SHOW ATTENDANCE BUTTON */
+        .btn-attendance{
+            background:linear-gradient(135deg,#0c243b,#488dd6);
+            color:white;
+            box-shadow:0 6px 20px rgb(255, 255, 255);
+        }
+
+        .btn-attendance:hover{
+            transform:scale(1.08);
+            box-shadow:0 12px 35px rgba(255, 255, 255, 0.9);
+        }
+
+        /* LOGOUT BUTTON */
+        .btn-logout{
+            background:linear-gradient(135deg,#1f928c,#52b2b6);
+            color:white;
+            box-shadow:0 6px 20px rgb(254, 255, 255);
+        }
+
+        .btn-logout:hover{
+            transform:scale(1.08);
+            box-shadow:0 12px 35px rgba(255, 255, 255, 0.9);
+        }
+
+        a{
+            text-decoration:none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎥 Face Recognition Attendance</h1>
+
+    <img src="{{ url_for('video_feed') }}" width="700">
+
+    <br><br>
+
+    <a href="/attendance">
+        <button class="btn-attendance">📋 Show Attendance</button>
+    </a>
+
+    <a href="/logout">
+        <button class="btn-logout">🚪 Logout</button>
+    </a>
+
+</body>
+</html>

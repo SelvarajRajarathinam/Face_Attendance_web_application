@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance</title>
+    <style>
+        body{
+            background:#111;
+            color:white;
+            text-align:center;
+            font-family:Arial;
+        }
+
+        table{
+            margin:auto;
+            border-collapse:collapse;
+            width:70%;
+        }
+
+        th,td{
+            border:2px solid white;
+            padding:10px;
+        }
+
+        th{
+            background:#333;
+        }
+
+        .back{
+            text-align:left;
+            margin:10px;
+        }
+
+        /* FILTER STYLE */
+        form{
+            margin:20px auto;
+            padding:15px;
+            background:#222;
+            width:60%;
+            border-radius:8px;
+        }
+
+        input,button{
+            padding:8px;
+            margin:5px;
+        }
+
+        button{
+            background:green;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:darkgreen;
+        }
+
+        a{
+            color:#00bfff;
+            text-decoration:none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="back"><a href="/">⬅ Back</a></div>
+
+<h1>📋 Attendance Records</h1>
+
+<!-- ✅ DATE FILTER -->
+<form method="POST">
+    From:
+    <input type="date" name="from_date">
+    To:
+    <input type="date" name="to_date">
+    <button type="submit">Filter</button>
+</form>
+
+<table>
+<tr>
+    <th>Name</th>
+    <th>Date</th>
+    <th>Time</th>
+</tr>
+
+{% for r in records %}
+<tr>
+    <td>{{ r[0] }}</td>
+    <td>{{ r[1] }}</td>
+    <td>{{ r[2] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>
